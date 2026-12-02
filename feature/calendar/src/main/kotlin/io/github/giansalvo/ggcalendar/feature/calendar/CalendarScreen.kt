@@ -262,6 +262,7 @@ fun CalendarScreen(
     val schemaResetText = stringResource(R.string.message_schema_reset)
     val syncErrorText = stringResource(R.string.message_sync_error)
     val rateLimitedText = stringResource(R.string.message_rate_limited)
+    val playServicesText = stringResource(R.string.message_play_services)
     val resources = LocalContext.current.resources
     val addLabel = stringResource(R.string.account_add_action)
     val closeLabel = stringResource(R.string.message_close)
@@ -274,6 +275,7 @@ fun CalendarScreen(
             "account_missing" -> missingText.format(message.accountEmail)
             "sync_error" -> syncErrorText.format(message.accountEmail, message.text)
             "rate_limited" -> rateLimitedText
+            "play_services" -> playServicesText.format(message.accountEmail)
             "schema_reset" -> schemaResetText
             // "sent|rejected|name" (the name may hold a bar: it is the last part)
             "import_result" -> message.text.split("|", limit = 3).let { parts ->

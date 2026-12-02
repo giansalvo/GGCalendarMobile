@@ -49,6 +49,13 @@ class SyncErrorMessageTest {
     }
 
     @Test
+    fun `Play Services without the authorization API is its own message`() {
+        val text = "17: API: Auth.Api.Identity.Authorization.API is not available on this device. Connection failed with: ConnectionResult{statusCode=API_UNAVAILABLE}"
+        assertEquals("play_services" to "", SyncEngine.syncErrorMessage(IllegalStateException(text)))
+        assertEquals("play_services" to "", SyncEngine.syncErrorMessage(IllegalStateException("statusCode=API_UNAVAILABLE"), calendar = "Work"))
+    }
+
+    @Test
     fun `the words of the quota in a non Google error are not taken for it`() {
         val kind = SyncEngine.syncErrorMessage(IOException("quotaExceeded")).first
         assertFalse(kind == "rate_limited")

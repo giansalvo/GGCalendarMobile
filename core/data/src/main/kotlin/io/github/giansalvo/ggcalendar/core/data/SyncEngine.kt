@@ -100,6 +100,7 @@ class SyncEngine @Inject constructor(
             else showError(email, e)
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
+            Diag.log { "sync ${Diag.who(email)} exception ${e.javaClass.name}: ${e.message}" }
             if (e is java.io.IOException) return
             showError(email, e)
         }
@@ -116,7 +117,7 @@ class SyncEngine @Inject constructor(
         // The details (Google's JSON included) stay in the diagnostic log; the user sees a short sentence.
         if (kind == "rate_limited") Diag.log { "sync ${Diag.who(email)} rate limited: ${e.message}" }
         val stored = when (kind) {
-            "account_missing", "rate_limited" -> !messages.hasUnread(email, kind)
+            "account_missing", "rate_limited", "play_services" -> !messages.hasUnread(email, kind)
             else -> !messages.hasUnreadText(email, kind, text)
         }
         if (stored) messages.insert(SyncMessageEntity(accountEmail = email, kind = kind, text = text))
@@ -133,6 +134,8 @@ class SyncEngine @Inject constructor(
             val detail = e.message ?: e.toString()
             // Google does not know the account on this phone (removed from Android, or signed out): it has to be added again.
             if (detail.contains("matching credential", ignoreCase = true)) return "account_missing" to ""
+            // Play Services of this phone has no authorization service (too old, disabled or missing): updating it is the way out.
+            if (detail.contains("is not available on this device", ignoreCase = true) || detail.contains("API_UNAVAILABLE")) return "play_services" to ""
             return "sync_error" to if (calendar != null) "$calendar: $detail" else detail
         }
     }
