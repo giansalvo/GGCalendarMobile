@@ -24,8 +24,9 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
@@ -96,7 +97,7 @@ fun ActiveAlarmsSheet(onDismiss: () -> Unit, onOpenEvent: (eventId: String, begi
             dismissButton = { TextButton(onClick = { closing = null }) { Text(stringResource(R.string.keep_alarm)) } },
         )
     }
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded))) {
         // A fixed height: the list arrives after the sheet is shown, and a sheet that grows once open stays anchored to its first
         // (small) height, so the rows ended below the screen on a slow device (emulator API 36, 13/10/2026).
         Column(Modifier.exposeTestTags().testTag("sheet_alarms").fillMaxWidth().fillMaxHeight(0.6f).navigationBarsPadding().padding(horizontal = 20.dp)) {
