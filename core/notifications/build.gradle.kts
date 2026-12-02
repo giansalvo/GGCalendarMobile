@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "io.github.giansalvo.ggcalendar.core.notifications"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
     defaultConfig {
         minSdk = 26
         // -PenableFullScreen=false (the Google Play build) removes the full-screen alarm: no permission in the manifest (see
