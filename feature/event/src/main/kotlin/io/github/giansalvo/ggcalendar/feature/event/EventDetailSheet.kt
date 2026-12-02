@@ -47,10 +47,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -102,7 +103,7 @@ fun EventDetailSheet(
 ) {
     val detail by remember(instance.eventId) { viewModel.observe(instance.eventId) }.collectAsStateWithLifecycle(null)
     val secondZone by viewModel.secondZone.collectAsStateWithLifecycle(null)
-    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = false)
+    val sheet = rememberBottomSheetState(initialValue = SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.PartiallyExpanded, SheetValue.Expanded))
     var sharing by remember { mutableStateOf(false) }
     // A deletion that waits for the answer on telling the guests; the scope is null for an event that does not repeat.
     var deleting by remember { mutableStateOf<PendingDelete?>(null) }

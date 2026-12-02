@@ -90,7 +90,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberDatePickerState
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -184,8 +184,9 @@ fun EventEditorSheet(
         onDismiss()
     }
     var confirmDiscard by remember { mutableStateOf(false) }
-    val sheet = rememberModalBottomSheetState(
-        skipPartiallyExpanded = true,
+    val sheet = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
         confirmValueChange = { value ->
             if (value == SheetValue.Hidden && viewModel.dirty) {
                 confirmDiscard = true
